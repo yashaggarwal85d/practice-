@@ -332,8 +332,8 @@ export function domainStats(domainId) {
   return s;
 }
 
-export function activity(days = 28) {
-  const list = liveAttempts();
+export function activity(domainId, days = 28) {
+  const list = liveAttempts(domainId);
   const out = [];
   const today = new Date(new Date().toDateString()).getTime();
   for (let i = days - 1; i >= 0; i--) {
@@ -343,8 +343,8 @@ export function activity(days = 28) {
   return out;
 }
 
-export function streak() {
-  const days = new Set(liveAttempts().map((a) => new Date(a.finishedAt).toDateString()));
+export function streak(domainId) {
+  const days = new Set(liveAttempts(domainId).map((a) => new Date(a.finishedAt).toDateString()));
   let n = 0;
   const d = new Date();
   if (!days.has(d.toDateString())) d.setDate(d.getDate() - 1);
