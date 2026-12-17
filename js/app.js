@@ -1,11 +1,12 @@
 import { md, esc } from './markdown.js';
 import {
-  $, $$, html, icon, backBtn, toast, sheet, confirmSheet, ring, animateIn, barRow, lineChart, confetti, fireflies, ripple,
+  $, $$, html, icon, backBtn, toast, sheet, confirmSheet, ring, animateIn, barRow, lineChart, confetti, ripple,
   fmtClock, fmtDur, fmtWhen, scoreClass, plural,
 } from './ui.js';
 import { renderInput, renderReview, verdictBlock, caseBlock, metaPills, grade, isAnswered, AUTO, TYPE_LABEL } from './questions.js';
 import * as store from './store.js';
 import * as gh from './github.js';
+import { startScene } from './scene.js';
 
 const app = $('#app');
 let cleanup = [];
@@ -18,7 +19,7 @@ const routes = [
   [/^\/d\/([^/]+)\/t\/([^/]+)$/, viewTestIntro],
   [/^\/run$/, viewRun],
   [/^\/result\/([^/]+)$/, viewResult],
-  [/^\/history$/, viewHistory],
+  [/^\/d\/([^/]+)\/history$/, viewHistory],
   [/^\/settings$/, viewSettings],
   [/^\/import$/, viewImport],
 ];
@@ -39,8 +40,6 @@ async function render({ keepScroll = false } = {}) {
   let match = null, view = viewNotFound;
   for (const [re, fn] of routes) { const m = path.match(re); if (m) { match = m; view = fn; break; } }
   document.body.classList.toggle('immersive', view === viewRun);
-  const tab = path.startsWith('/history') ? 'history' : path.startsWith('/settings') || path.startsWith('/import') ? 'settings' : 'home';
-  $$('#tabbar .tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === tab));
 
   const el = document.createElement('div');
   el.className = 'view';
@@ -59,12 +58,8 @@ async function render({ keepScroll = false } = {}) {
 // ======================================================================== Home
 function viewHome(el) {
   const doms = store.state.domains;
-  const streak = store.streak();
-  const all = store.liveAttempts();
   const hour = new Date().getHours();
   const greet = hour < 5 ? 'Quiet night' : hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  const heat = store.activity(28);
-  const maxHeat = Math.max(1, ...heat);
   const s = store.session.get();
   const sync = store.syncInfo();
 
@@ -74,25 +69,17 @@ function viewHome(el) {
         <div class="eyebrow">${greet}</div>
         <h1 class="display mt-1">Grow a little<br>every day.</h1>
       </div>
-      <a href="#/settings" class="pill" title="Sync status"><span class="sync-dot ${sync.enabled ? (sync.pending ? 'pending' : 'on') : ''}"></span>${sync.enabled ? (sync.pending ? 'Syncing' : 'Synced') : 'Local'}</a>
+      <div class="row" style="gap:8px">
+        <span class="pill" title="Sync status"><span class="sync-dot ${sync.enabled ? (sync.pending ? 'pending' : 'on') : ''}"></span>${sync.enabled ? (sync.pending ? 'Syncing' : 'Synced') : 'Local'}</span>
+        <a href="#/settings" class="icon-btn" aria-label="Settings">${icon.gear}</a>
+      </div>
     </div>
 
     ${s ? html`<a class="card link mb-2" href="#/run" style="border-color:rgba(232,211,168,.3)">
       <div class="row between"><div><div class="eyebrow" style="color:var(--sand)">In progress</div><div class="h3 mt-1">${esc(s.title)}</div>
       <div class="small muted">${Object.keys(s.responses).length} of ${s.items.length} answered</div></div>${icon.chev}</div></a>` : ''}
 
-    <div class="grid three stagger">
-      <div class="stat"><div class="v" data-count="${streak}">0</div><div class="l">day streak</div></div>
-      <div class="stat"><div class="v" data-count="${all.length}">0</div><div class="l">sessions</div></div>
-      <div class="stat"><div class="v">${fmtDur(all.reduce((x, a) => x + (a.durationSec || 0), 0)).split(' ')[0]}</div><div class="l">time spent</div></div>
-    </div>
-
-    <div class="card mt-2">
-      <div class="row between"><div class="eyebrow">Last 4 weeks</div><div class="tiny faint">${heat.reduce((a, b) => a + b, 0)} questions</div></div>
-      <div class="heat mt-1">${heat.map((v) => `<i class="${v === 0 ? '' : v / maxHeat > 0.66 ? 'l3' : v / maxHeat > 0.33 ? 'l2' : 'l1'}" title="${v}"></i>`).join('')}</div>
-    </div>
-
-    <div class="section-head"><h2 class="h3">Your domains</h2><a href="#/import" class="small">+ Add questions</a></div>
+    <div class="section-head mt-3"><h2 class="h3">Your domains</h2><a href="#/import" class="small">+ Add questions</a></div>
     <div class="grid domains stagger">
       ${doms.length ? doms.map(domainCard).join('') : `<div class="empty card"><div class="leaf">🌱</div><p>No domains yet.</p><a class="btn primary mt-2" href="#/import">Import a question bank</a></div>`}
     </div>`;
@@ -107,7 +94,7 @@ function domainCard(d) {
       ${st.count ? `<div class="score-badge ${scoreClass(st.avg)}">${st.avg}%</div>` : icon.chev}
     </div>
     <div class="progress mt-2"><i style="width:${st.coverage}%"></i></div>
-    <div class="meta"><span><b>${st.coverage}%</b> covered</span><span><b>${st.count}</b> sessions</span>${st.mistakes.length ? `<span><b>${st.mistakes.length}</b> to review</span>` : ''}</div>
+    <div class="meta"><span><b>${st.coverage}%</b> covered</span><span><b>${st.count}</b> sessions</span>${store.streak(d.id) ? `<span>🔥 <b>${store.streak(d.id)}</b> day streak</span>` : ''}${st.mistakes.length ? `<span><b>${st.mistakes.length}</b> to review</span>` : ''}</div>
   </a>`;
 }
 
@@ -135,6 +122,7 @@ function viewDomain(el, id) {
       <div class="stat"><div class="v"><span data-count="${st.accuracy}">0</span><small>%</small></div><div class="l">answer accuracy</div></div>
       <div class="stat"><div class="v"><span data-count="${st.coverage}">0</span><small>%</small></div><div class="l">bank covered · ${st.seen}/${d.totalQuestions}</div></div>
     </div>
+    ${activityCard(id)}
 
     <div class="section-head"><h2 class="h3">Practice</h2></div>
     <div class="grid two">
@@ -167,7 +155,7 @@ function viewDomain(el, id) {
         <div class="kv"><span>Last session</span><span>${fmtWhen(st.lastAt)}</span></div>
       </div>` : ''}
 
-    ${hist.length ? html`<div class="section-head"><h2 class="h3">Recent</h2><a class="small" href="#/history?d=${encodeURIComponent(id)}">See all</a></div>
+    ${hist.length ? html`<div class="section-head"><h2 class="h3">Recent</h2><a class="small" href="#/d/${encodeURIComponent(id)}/history">See all</a></div>
       <div class="list">${hist.map(attemptRow).join('')}</div>` : ''}
   `;
 
@@ -178,6 +166,19 @@ function viewDomain(el, id) {
     if (b.dataset.act === 'mistakes') startPractice(d, { count: 999, source: 'mistakes' });
     if (b.dataset.act === 'custom') practiceBuilder(d);
   });
+}
+
+function activityCard(domainId) {
+  const heat = store.activity(domainId, 28);
+  const maxHeat = Math.max(1, ...heat);
+  const streak = store.streak(domainId);
+  const time = store.liveAttempts(domainId).reduce((x, a) => x + (a.durationSec || 0), 0);
+  return html`<div class="card mt-2">
+    <div class="row between"><div class="eyebrow">Last 4 weeks</div>
+      <div class="tiny faint">🔥 ${plural(streak, 'day')} streak · ${fmtDur(time)} total</div></div>
+    <div class="heat mt-1">${heat.map((v) => `<i class="${v === 0 ? '' : v / maxHeat > 0.66 ? 'l3' : v / maxHeat > 0.33 ? 'l2' : 'l1'}" title="${v}"></i>`).join('')}</div>
+    <div class="tiny faint mt-1">${heat.reduce((a, b) => a + b, 0)} questions in 28 days</div>
+  </div>`;
 }
 
 function attemptRow(a) {
@@ -638,7 +639,7 @@ function viewResult(el, id) {
   let filter = 'all';
 
   el.innerHTML = html`
-    ${backBtn(d ? `#/d/${encodeURIComponent(a.domainId)}` : '#/history', d ? d.name : 'History')}
+    ${backBtn(d ? `#/d/${encodeURIComponent(a.domainId)}` : '#/', d ? d.name : 'Grove')}
     <div class="eyebrow" style="text-align:center">${a.mode === 'practice' ? 'Practice' : 'Test'} · ${esc(a.title)}</div>
     <div class="center" style="min-height:auto;margin:18px 0 8px">
       ${ring(pct / 100, { size: 200, stroke: 14, big: `<div class="big"><span data-count="${pct}">0</span><span style="font-size:22px;color:var(--text-2)">%</span></div>`, cap: `${a.score} / ${a.maxScore} marks` })}
@@ -727,7 +728,7 @@ function viewResult(el, id) {
     }
     if (b?.dataset.act === 'delete') {
       if (await confirmSheet({ title: 'Delete this session?', body: 'It will be removed from your history and analytics.', confirm: 'Delete', danger: true })) {
-        store.deleteAttempt(a.id); toast('Session deleted'); go(d ? `/d/${encodeURIComponent(d.id)}` : '/history');
+        store.deleteAttempt(a.id); toast('Session deleted'); go(d ? `/d/${encodeURIComponent(d.id)}` : '/');
       }
     }
   });
@@ -739,21 +740,18 @@ function viewResult(el, id) {
 }
 
 // ======================================================================== History
-function viewHistory(el) {
-  const q = new URLSearchParams(location.hash.split('?')[1] || '');
-  let dom = q.get('d') || 'all';
+function viewHistory(el, dom) {
+  const d = store.state.byId[dom];
+  if (!d) return viewNotFound(el);
   const draw = () => {
-    const list = store.liveAttempts(dom === 'all' ? null : dom);
+    const list = store.liveAttempts(dom);
     const groups = {};
     list.forEach((a) => (groups[new Date(a.finishedAt).toDateString()] ||= []).push(a));
     const total = list.reduce((s, a) => s + (a.durationSec || 0), 0);
     const avg = list.length ? Math.round(list.reduce((s, a) => s + a.percent, 0) / list.length) : 0;
     el.innerHTML = html`
-      <div class="header"><div><div class="eyebrow">Your journey</div><h1 class="display mt-1">History</h1></div></div>
-      <div class="chips mb-2" id="dfilter">
-        <button class="chip ${dom === 'all' ? 'on' : ''}" data-d="all">All</button>
-        ${store.state.domains.map((d) => `<button class="chip ${dom === d.id ? 'on' : ''}" data-d="${esc(d.id)}">${esc(d.icon)} ${esc(d.name)}</button>`).join('')}
-      </div>
+      ${backBtn(`#/d/${encodeURIComponent(dom)}`, d.name)}
+      <div class="header"><div><div class="eyebrow">${esc(d.icon)} ${esc(d.name)}</div><h1 class="display mt-1">History</h1></div></div>
       <div class="grid three stagger">
         <div class="stat"><div class="v">${list.length}</div><div class="l">sessions</div></div>
         <div class="stat"><div class="v">${avg}<small>%</small></div><div class="l">average</div></div>
@@ -767,11 +765,7 @@ function viewHistory(el) {
     animateIn(el);
   };
   draw();
-  el.addEventListener('click', (e) => {
-    const c = e.target.closest('#dfilter .chip');
-    if (c) { dom = c.dataset.d; draw(); }
-  });
-  const off = store.onChange((why) => { if (why !== 'sync' && routePath() === '/history') draw(); });
+  const off = store.onChange((why) => { if (why !== 'sync' && routePath() === `/d/${dom}/history`) draw(); });
   onCleanup(off);
 }
 
@@ -780,6 +774,7 @@ function viewSettings(el) {
   const cfg = gh.ghConfig();
   const info = store.syncInfo();
   el.innerHTML = html`
+    ${backBtn('#/', 'Grove')}
     <div class="header"><div><div class="eyebrow">Make it yours</div><h1 class="display mt-1">Settings</h1></div></div>
 
     <div class="section-head mt-0"><h2 class="h3">GitHub sync</h2><span class="pill"><span class="sync-dot ${info.enabled ? (info.pending ? 'pending' : 'on') : ''}"></span>${info.enabled ? (info.pending ? `${info.pending} pending` : 'On') : 'Off'}</span></div>
@@ -945,7 +940,7 @@ function viewNotFound(el) {
 
 // ======================================================================== Boot
 async function boot() {
-  fireflies();
+  startScene();
   app.innerHTML = '<div class="center"><div class="spin"></div></div>';
   await store.loadDomains();
   window.addEventListener('hashchange', render);

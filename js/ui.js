@@ -21,6 +21,7 @@ export const icon = {
   leaf: '<svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l8-8"/></svg>',
   upload: '<svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>',
   sync: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>',
   info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
   shuffle: '<svg viewBox="0 0 24 24"><path d="M16 4h4v4"/><path d="M4 20L20 4"/><path d="M20 16v4h-4"/><path d="M15 15l5 5"/><path d="M4 4l5 5"/></svg>',
 };
@@ -182,23 +183,6 @@ export function confetti(n = 70) {
   }
   document.body.appendChild(wrap);
   setTimeout(() => wrap.remove(), 4200);
-}
-
-export function fireflies(n = 14) {
-  const root = $('.fireflies');
-  if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  for (let i = 0; i < n; i++) {
-    const f = document.createElement('span');
-    f.className = 'firefly';
-    f.style.left = Math.random() * 100 + '%';
-    f.style.top = 20 + Math.random() * 80 + '%';
-    f.style.setProperty('--x', (Math.random() - 0.5) * 120 + 'px');
-    f.style.setProperty('--y', -(30 + Math.random() * 90) + 'px');
-    f.style.setProperty('--d', 10 + Math.random() * 12 + 's');
-    f.style.setProperty('--delay', -Math.random() * 20 + 's');
-    f.style.setProperty('--o', (0.3 + Math.random() * 0.5).toFixed(2));
-    root.appendChild(f);
-  }
 }
 
 export function ripple(btn, e) {
