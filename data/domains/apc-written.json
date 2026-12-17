@@ -1,0 +1,218 @@
+{
+  "id": "apc-written",
+  "name": "APC Written Assessment",
+  "icon": "🩺",
+  "color": "#7cc2c7",
+  "order": 1,
+  "description": "Australian Physiotherapy Council written exam practice. Each clinical case has four questions asking for the **most appropriate** response as the treating physiotherapist. The real exam is 2 papers × 60 questions, 2 hours each (about 2 minutes per question) and uses a scaled pass score of 500; the pass mark here is a practice target.",
+  "defaults": { "passPercent": 65, "negativeMarking": 0 },
+  "tests": [
+    {
+      "id": "sample-paper-a",
+      "title": "Sample Paper A · 4 cases",
+      "description": "Musculoskeletal, neurological, cardiorespiratory and professional practice. Timed at 2 minutes per question, like the real paper.",
+      "durationMinutes": 32,
+      "cases": [
+        {
+          "id": "c1",
+          "title": "Case 1 · Ankle injury",
+          "text": "Mia, a 24-year-old netball player, rolled her right ankle into inversion when landing yesterday. She limped off but could take four steps unaided, both straight away and in clinic today. There is swelling and bruising over the lateral ankle and tenderness over the anterior talofibular ligament. There is **no** bony tenderness at the posterior edge or tip of either malleolus, the navicular, or the base of the fifth metatarsal."
+        },
+        {
+          "id": "c2",
+          "title": "Case 2 · Stroke rehabilitation",
+          "text": "Mr Nguyen, 68, is on day 5 after a left middle cerebral artery ischaemic stroke. He has a dense right hemiparesis with a flaccid right upper limb, and slow, effortful speech with mostly intact comprehension. He sits unsupported for 10 seconds and needs assistance of one to stand. Goals are to return home with his wife."
+        },
+        {
+          "id": "c3",
+          "title": "Case 3 · COPD exacerbation",
+          "text": "Mrs Rossi, 72, was admitted yesterday with an infective exacerbation of COPD. She has a productive cough but says she 'can't get the phlegm up'. On 2 L/min nasal prongs her SpO₂ is 89%. Arterial blood gas on the same oxygen: pH 7.33, PaCO₂ 55 mmHg, HCO₃⁻ 28 mmol/L, PaO₂ 58 mmHg. She is alert and cooperative. Auscultation: coarse crackles bilaterally."
+        },
+        {
+          "id": "c4",
+          "title": "Case 4 · Falls in an older adult",
+          "text": "Mrs Papadopoulos, 81, lives alone and has had two falls in the last six months, neither with injury. She speaks Greek and limited English; her daughter attends and offers to translate. Timed Up and Go is 17 seconds with a four-wheeled walker. She is cognitively intact and keen to stay at home."
+        }
+      ],
+      "questions": [
+        {
+          "id": "c1q1", "case": "c1", "topic": "Musculoskeletal",
+          "prompt": "Based on the assessment findings, what is the most appropriate decision about imaging?",
+          "options": [
+            "Refer for ankle X-ray because there is marked swelling and bruising",
+            "No X-ray is indicated under the Ottawa Ankle Rules",
+            "Refer for MRI to grade the ligament injury before treatment",
+            "Refer for foot X-ray because the injury happened during sport"
+          ],
+          "answer": "B",
+          "explanation": "The **Ottawa Ankle Rules** recommend ankle X-ray only if there is malleolar-zone pain **and** bony tenderness at the posterior edge/tip of either malleolus, **or** inability to weight bear four steps immediately and in the emergency department/clinic. Foot X-ray needs tenderness at the navicular or base of the fifth metatarsal. Mia meets none of these, so imaging is not indicated. Swelling and bruising are not part of the rules, and MRI does not change early management of a lateral ligament sprain."
+        },
+        {
+          "id": "c1q2", "case": "c1", "topic": "Musculoskeletal",
+          "prompt": "What is the most appropriate management in the first week?",
+          "options": [
+            "Below-knee cast for two weeks to protect the ligament",
+            "Strict non-weight bearing on crutches until the swelling resolves",
+            "Protection with a brace or taping, weight bearing as tolerated and early progressive exercise",
+            "Rest, ice and an anti-inflammatory gel, with exercise starting after six weeks"
+          ],
+          "answer": "C",
+          "explanation": "Current guidance for acute lateral ankle sprain (e.g. PEACE & LOVE, and the 2021 consensus on lateral ankle sprain) favours a short period of **protection** (brace or tape), **early weight bearing as tolerated** and **early exercise therapy**. Prolonged immobilisation and non-weight bearing delay recovery. Routine anti-inflammatories and delayed exercise are not recommended."
+        },
+        {
+          "id": "c1q3", "case": "c1", "topic": "Musculoskeletal",
+          "prompt": "Which special test is most appropriate to assess the integrity of the ligament that is tender?",
+          "options": ["Talar tilt test", "Anterior drawer test", "Squeeze test", "Kleiger (external rotation) test"],
+          "answer": "B",
+          "explanation": "The **anterior drawer** test stresses the **anterior talofibular ligament (ATFL)**, the ligament most commonly injured in inversion. Talar tilt mainly stresses the calcaneofibular ligament. Squeeze and Kleiger tests assess the syndesmosis (high ankle sprain). Testing is most informative 4–5 days after injury, once pain and swelling settle."
+        },
+        {
+          "id": "c1q4", "case": "c1", "topic": "Musculoskeletal",
+          "prompt": "Mia asks how to reduce her chance of spraining the ankle again. What is the best advice?",
+          "options": [
+            "Wear high-top shoes for netball from now on",
+            "Avoid jumping and landing drills for the rest of the season",
+            "Complete a progressive balance and neuromuscular training programme, and consider a brace or taping when returning to sport",
+            "Stretch the calf before every game"
+          ],
+          "answer": "C",
+          "explanation": "Previous sprain is the strongest risk factor for another one. **Exercise-based neuromuscular/balance training** (for at least about 3 months) and **external support (brace or tape)** both have good evidence for reducing recurrence. High-top shoes and static stretching do not, and avoiding landing drills removes the very task she needs to train."
+        },
+        {
+          "id": "c2q1", "case": "c2", "topic": "Neurological",
+          "prompt": "Given Mr Nguyen's speech difficulties, which approach to communication during physiotherapy is most appropriate?",
+          "options": [
+            "Speak loudly and slowly because his hearing may be affected",
+            "Avoid talking during treatment to reduce his frustration",
+            "Use short sentences, gesture and demonstration, and questions that need a yes/no answer, allowing him extra time",
+            "Ask his wife to answer all questions for him"
+          ],
+          "answer": "C",
+          "explanation": "Slow, effortful speech with mostly intact comprehension after a left (dominant) MCA stroke suggests **expressive (Broca's) aphasia**. Helpful strategies: simple sentences, gestures and demonstration, closed questions, extra response time, and a quiet setting. Hearing is not the problem, so shouting does not help. He should be included directly in his care, with speech pathology input."
+        },
+        {
+          "id": "c2q2", "case": "c2", "topic": "Neurological",
+          "prompt": "Which measure is most appropriate to help prevent shoulder pain in his flaccid right upper limb?",
+          "options": [
+            "Overhead pulley exercises to keep shoulder range",
+            "Supported positioning of the arm in bed and sitting, and educating staff not to pull on the arm during transfers",
+            "A collar-and-cuff sling worn at all times, day and night",
+            "Firm passive stretching into full flexion twice a day"
+          ],
+          "answer": "B",
+          "explanation": "Hemiplegic shoulder pain is common after stroke with a flaccid arm. Australian stroke guidelines recommend **supportive positioning**, **careful handling and education** (no pulling on the affected arm) and gentle range of motion. **Overhead pulleys should be avoided** because they increase the risk of shoulder pain, and continuous slings and forceful stretching are not recommended."
+        },
+        {
+          "id": "c2q3", "case": "c2", "topic": "Neurological",
+          "prompt": "Which outcome measure is most appropriate to track his standing balance over the next few weeks?",
+          "options": ["Berg Balance Scale", "Six-Minute Walk Test", "Modified Ashworth Scale", "Glasgow Coma Scale"],
+          "answer": "A",
+          "explanation": "The **Berg Balance Scale** is valid and reliable after stroke and covers tasks from sitting to standing balance, which suits his current level. The Six-Minute Walk Test measures walking endurance (he cannot walk yet), the Modified Ashworth Scale measures spasticity, and the GCS measures level of consciousness."
+        },
+        {
+          "id": "c2q4", "case": "c2", "topic": "Neurological",
+          "prompt": "As he progresses, which intervention has the strongest evidence for improving his walking?",
+          "options": [
+            "Passive range of motion of the lower limbs",
+            "Repetitive, task-specific walking practice at a high dose",
+            "Waiting until spasticity is controlled before starting walking practice",
+            "Seated strengthening only until independent standing is achieved"
+          ],
+          "answer": "B",
+          "explanation": "Stroke rehabilitation evidence strongly supports **task-specific, repetitive practice** with **more time in therapy**, for example over-ground walking practice or treadmill training with or without body-weight support. Waiting for tone to normalise, passive movement alone, or seated-only work delays functional recovery."
+        },
+        {
+          "id": "c3q1", "case": "c3", "topic": "Cardiorespiratory",
+          "prompt": "What does Mrs Rossi's arterial blood gas show?",
+          "options": [
+            "Metabolic alkalosis",
+            "Respiratory acidosis with partial metabolic compensation",
+            "Fully compensated metabolic acidosis",
+            "Normal acid–base balance"
+          ],
+          "answer": "B",
+          "explanation": "pH 7.33 is **acidaemic**. PaCO₂ 55 mmHg is high, so the primary cause is **respiratory**. HCO₃⁻ 28 mmol/L is raised, showing the kidneys have started to retain bicarbonate (**partial compensation**: the pH is not yet back in range). This is typical of hypercapnic COPD."
+        },
+        {
+          "id": "c3q2", "case": "c3", "topic": "Cardiorespiratory",
+          "prompt": "What is the appropriate target oxygen saturation for Mrs Rossi?",
+          "options": ["98–100%", "94–98%", "88–92%", "80–84%"],
+          "answer": "C",
+          "explanation": "For patients at risk of **hypercapnic respiratory failure** such as COPD with a raised PaCO₂, Australian (TSANZ) guidance targets **SpO₂ 88–92%**. Higher oxygen can worsen hypercapnia. Her current 89% is within target, so the oxygen does not need increasing."
+        },
+        {
+          "id": "c3q3", "case": "c3", "topic": "Cardiorespiratory",
+          "prompt": "Which airway clearance technique is most appropriate to start with?",
+          "options": [
+            "Active cycle of breathing technique (ACBT) in a comfortable upright position",
+            "Nasopharyngeal suction",
+            "Head-down tipped postural drainage with percussion",
+            "Incentive spirometry alone"
+          ],
+          "answer": "A",
+          "explanation": "She is alert, cooperative and has a cough, so an **independent technique like ACBT** (breathing control, thoracic expansion exercises, forced expiration/huff) is first-line. Suction is for patients who cannot clear secretions with their own cough. Head-down tilt can worsen breathlessness and reflux in COPD. Incentive spirometry is for preventing atelectasis, not clearing secretions."
+        },
+        {
+          "id": "c3q4", "case": "c3", "topic": "Cardiorespiratory",
+          "prompt": "Mrs Rossi is ready for discharge. Which recommendation is most appropriate?",
+          "options": [
+            "Avoid exercise for six weeks to allow full recovery",
+            "Refer to pulmonary rehabilitation to start within about four weeks of discharge",
+            "Only refer to pulmonary rehabilitation if she is readmitted",
+            "Start home oxygen for exercise without further assessment"
+          ],
+          "answer": "B",
+          "explanation": "**Pulmonary rehabilitation started soon after an exacerbation** (within about 4 weeks of discharge) improves exercise capacity and quality of life and reduces readmissions. Rest worsens deconditioning. Home oxygen needs formal assessment against criteria and is not started routinely."
+        },
+        {
+          "id": "c4q1", "case": "c4", "topic": "Professional practice",
+          "prompt": "What is the most appropriate way to communicate during the assessment?",
+          "options": [
+            "Let her daughter interpret because she knows her mother best",
+            "Use a professional interpreter, in person or by phone",
+            "Use gestures and demonstration only",
+            "Proceed in English and check understanding at the end"
+          ],
+          "answer": "B",
+          "explanation": "For informed consent and accurate history-taking, use a **professional (accredited) interpreter** (for example through TIS National or the health service). Family members may filter or change information, and it can affect the patient's privacy and autonomy. Gesture alone is not enough to gain informed consent."
+        },
+        {
+          "id": "c4q2", "case": "c4", "topic": "Older adults",
+          "prompt": "What does her Timed Up and Go result suggest?",
+          "options": [
+            "Normal mobility for her age",
+            "Increased risk of falls",
+            "She must stop using her walker",
+            "She is unsafe to live alone and needs residential care"
+          ],
+          "answer": "B",
+          "explanation": "A TUG longer than about **13.5 seconds** in community-dwelling older adults is associated with **increased falls risk**. Together with two falls in six months, this calls for a multifactorial falls assessment and an exercise programme. A single test does not decide where she should live."
+        },
+        {
+          "id": "c4q3", "case": "c4", "topic": "Older adults",
+          "prompt": "Which exercise prescription has the best evidence for reducing her risk of falls?",
+          "options": [
+            "Seated upper-limb exercises three times a week",
+            "Brisk walking alone, 30 minutes a day",
+            "Progressive, challenging balance and functional strength exercise, about 3 hours a week, continued long term",
+            "A single session of exercise advice with a handout"
+          ],
+          "answer": "C",
+          "explanation": "Meta-analyses (e.g. Sherrington and colleagues) show programmes with **highly challenging balance exercise** and a **higher dose (≥3 hours/week)** that are **ongoing** reduce falls the most. Walking alone does not reduce falls and may increase them in high-risk people. Seated exercise does not challenge balance."
+        },
+        {
+          "id": "c4q4", "case": "c4", "topic": "Professional practice",
+          "prompt": "Mrs Papadopoulos declines your recommendation to install grab rails in the bathroom. What is the most appropriate response?",
+          "options": [
+            "Arrange the installation anyway because it is in her best interest",
+            "Ask her daughter to provide consent on her behalf",
+            "Explore her reasons, explain the risks and alternatives, respect her decision and document the discussion",
+            "Discharge her from physiotherapy because she is not following advice"
+          ],
+          "answer": "C",
+          "explanation": "She has decision-making capacity, so her **autonomy** must be respected. Good practice is to understand her concerns, give balanced information about risks and alternatives, agree on what she is willing to do, and **document** the conversation. Family cannot consent for a competent adult, and discharging her for declining one recommendation is not appropriate."
+        }
+      ]
+    }
+  ]
+}

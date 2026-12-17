@@ -1,0 +1,92 @@
+{
+  "id": "engineering",
+  "name": "Engineering Prep",
+  "icon": "🦀",
+  "color": "#b9a7e0",
+  "description": "Example bank showing every question type: SQL, Rust, DSA and system design.",
+  "tests": [
+    {
+      "id": "mixed-engineering-1",
+      "title": "Engineering mix · sample",
+      "durationMinutes": 45,
+      "questions": [
+        {
+          "id": "dsa1",
+          "topic": "DSA",
+          "difficulty": "easy",
+          "prompt": "What is the time complexity of binary search on a sorted array of `n` elements?",
+          "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+          "answer": "B",
+          "explanation": "Each step halves the search space, so at most `⌈log₂ n⌉ + 1` comparisons are needed."
+        },
+        {
+          "id": "dsa2",
+          "topic": "DSA",
+          "type": "multi",
+          "prompt": "Which of these data structures give **O(1) average** lookup by key?",
+          "options": ["Hash map", "Balanced BST", "Sorted array", "Hash set"],
+          "answer": ["A", "D"],
+          "explanation": "Hash-based structures are O(1) on average. Balanced BSTs and binary search over a sorted array are O(log n)."
+        },
+        {
+          "id": "sql1",
+          "topic": "SQL",
+          "type": "code",
+          "language": "sql",
+          "marks": 2,
+          "prompt": "Table `employees(id, name, department_id, salary)`.\n\nWrite a query that returns the **second-highest distinct salary** in each department, as `department_id, salary`.",
+          "starter": "SELECT\n  \nFROM employees\n",
+          "reference": "SELECT department_id, salary\nFROM (\n  SELECT department_id, salary,\n         DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rnk\n  FROM employees\n) t\nWHERE rnk = 2\nGROUP BY department_id, salary;",
+          "rubric": [
+            "Uses DENSE_RANK (not ROW_NUMBER or RANK) so ties do not skip the 2nd distinct value",
+            "Partitions by department_id",
+            "Filters rank = 2 in an outer query (window functions cannot go in WHERE)",
+            "Removes duplicate rows (GROUP BY or DISTINCT)"
+          ],
+          "explanation": "Window functions are evaluated after `WHERE`, so the ranking must sit in a subquery or CTE. `DENSE_RANK` gives ties the same rank without gaps, which is what *distinct* salary means."
+        },
+        {
+          "id": "rust1",
+          "topic": "Rust",
+          "prompt": "Why does this fail to compile?\n\n```rust\nlet s = String::from(\"hi\");\nlet t = s;\nprintln!(\"{}\", s);\n```",
+          "options": [
+            "`String` does not implement `Display`",
+            "`s` was moved into `t`, so it can no longer be used",
+            "`t` is never used",
+            "`println!` needs a reference: `&s`"
+          ],
+          "answer": "B",
+          "explanation": "`String` is not `Copy`, so `let t = s;` **moves** ownership. Use `s.clone()` or borrow with `let t = &s;` to keep using `s`."
+        },
+        {
+          "id": "rust2",
+          "topic": "Rust",
+          "type": "code",
+          "language": "rust",
+          "prompt": "Implement `fn two_sum(nums: &[i32], target: i32) -> Option<(usize, usize)>` in O(n).",
+          "starter": "use std::collections::HashMap;\n\nfn two_sum(nums: &[i32], target: i32) -> Option<(usize, usize)> {\n    \n}\n",
+          "reference": "use std::collections::HashMap;\n\nfn two_sum(nums: &[i32], target: i32) -> Option<(usize, usize)> {\n    let mut seen: HashMap<i32, usize> = HashMap::new();\n    for (i, &n) in nums.iter().enumerate() {\n        if let Some(&j) = seen.get(&(target - n)) {\n            return Some((j, i));\n        }\n        seen.insert(n, i);\n    }\n    None\n}",
+          "rubric": ["Single pass with a HashMap", "Checks the complement before inserting the current value", "Returns None when no pair exists"],
+          "explanation": "Store each value's index; for each new value check whether `target - n` was already seen."
+        },
+        {
+          "id": "sd1",
+          "topic": "System design",
+          "type": "essay",
+          "marks": 5,
+          "prompt": "Design a **URL shortener** (like a link-shortening service) that handles 100M new links a month and 10× more reads than writes. Cover API, data model, ID generation, storage, caching and scaling.",
+          "reference": "**API**: `POST /links {url}` → `{code}`; `GET /{code}` → 301/302 redirect.\n\n**Scale**: ~40 writes/s average, ~400 reads/s, peaks ×5–10. 100M × 12 × 5 years ≈ 6B rows × ~500 B ≈ 3 TB.\n\n**IDs**: base62 codes of 7 chars (62⁷ ≈ 3.5 trillion). Generate from a distributed counter / Snowflake-style ID, or pre-allocated ranges per app server, to avoid collisions without a lookup.\n\n**Storage**: key-value store (DynamoDB/Cassandra) keyed by code; optional SQL for user/analytics data.\n\n**Caching**: read-heavy and skewed, so put Redis/CDN in front; cache hot codes with LRU.\n\n**Other**: 301 vs 302 trade-off (cacheable vs analytics), rate limiting and abuse checks, async click analytics via a queue, expiry/TTL.",
+          "rubric": [
+            "Back-of-envelope estimates for QPS and storage",
+            "Clear API and redirect status choice",
+            "Collision-free ID generation strategy",
+            "Storage choice justified for the access pattern",
+            "Caching for hot links",
+            "Mentions analytics, rate limiting or expiry"
+          ],
+          "explanation": "Interviewers look for structured reasoning: requirements → estimates → API → data model → core design → bottlenecks and trade-offs."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "id": "superior-english",
+  "name": "Superior English Test",
+  "icon": "🪶",
+  "color": "#e8d3a8",
+  "order": 2,
+  "description": "Academic English practice aimed at the Superior band (roughly PTE Academic 79+ / IELTS 8+ in every skill). Reading passages, grammar, vocabulary, collocations and spelling.",
+  "defaults": {
+    "passPercent": 79
+  },
+  "tests": [
+    {
+      "id": "mixed-set-1",
+      "title": "Mixed Practice Set 1",
+      "description": "Two reading passages plus grammar, vocabulary and spelling items.",
+      "durationMinutes": 20,
+      "cases": [
+        {
+          "id": "p1",
+          "title": "Passage 1 · Urban green space",
+          "text": "Over the past two decades, researchers have accumulated considerable evidence that access to parks and tree-lined streets is associated with better mental health among city dwellers. Residents who live within walking distance of green space report lower levels of stress and are less likely to be prescribed antidepressants. However, the relationship is not straightforward. Wealthier neighbourhoods tend to have more and better-maintained parks, so some of the apparent benefit may reflect income rather than greenery itself. Studies that control for socioeconomic status still find a positive effect, but a smaller one. Planners are therefore cautioned against treating new parks as a substitute for broader social investment; rather, green space appears to be one useful element among many."
+        },
+        {
+          "id": "p2",
+          "title": "Passage 2 · Sleep and memory",
+          "text": "It was once assumed that the sleeping brain was largely inactive. We now know that sleep plays an active role in consolidating memories. During deep, slow-wave sleep, the hippocampus appears to 'replay' patterns of activity from the day, gradually transferring information to the cortex for long-term storage. Experiments in which participants learn word pairs before a night of sleep, or before an equivalent period awake, consistently show better recall after sleep. Interestingly, the benefit is greatest for material that people were told they would be tested on, suggesting that the brain prioritises information it expects to need."
+        }
+      ],
+      "questions": [
+        {
+          "id": "p1q1",
+          "case": "p1",
+          "topic": "Reading",
+          "prompt": "What is the main point of the passage?",
+          "options": [
+            "Parks are the most effective way to improve mental health in cities.",
+            "Green space is linked to better mental health, but its effect is modest and partly explained by income.",
+            "Wealthy people are mentally healthier than poor people.",
+            "City planners should stop building parks."
+          ],
+          "answer": "B",
+          "explanation": "The passage reports a positive association, then qualifies it: part of the effect reflects income, and the remaining effect is **smaller**. It ends by calling green space 'one useful element among many'. Option A overstates the claim, C is a side point, and D contradicts the passage."
+        },
+        {
+          "id": "p1q2",
+          "case": "p1",
+          "topic": "Reading",
+          "type": "multi",
+          "prompt": "According to the passage, which **two** statements are true?",
+          "options": [
+            "Studies that account for income still find some benefit from green space.",
+            "Living near a park guarantees lower stress.",
+            "Wealthier areas often have better-maintained parks.",
+            "Antidepressant prescriptions have fallen in all cities.",
+            "Planners are encouraged to replace social programmes with parks."
+          ],
+          "answer": [
+            "A",
+            "C"
+          ],
+          "explanation": "A: 'Studies that control for socioeconomic status still find a positive effect.' C: 'Wealthier neighbourhoods tend to have more and better-maintained parks.' B is too absolute ('guarantees'), D is never stated, and E is the opposite of what the passage advises. In PTE multiple-answer items, wrong selections cost marks, so choose only what is clearly supported."
+        },
+        {
+          "id": "p1q3",
+          "case": "p1",
+          "topic": "Vocabulary",
+          "prompt": "In the passage, the word **cautioned** is closest in meaning to:",
+          "options": [
+            "encouraged",
+            "warned",
+            "permitted",
+            "instructed"
+          ],
+          "answer": "B",
+          "explanation": "To *caution* someone against something is to **warn** them not to do it. 'Instructed' is close but lacks the sense of risk; 'encouraged' and 'permitted' have the opposite tone."
+        },
+        {
+          "id": "p2q1",
+          "case": "p2",
+          "topic": "Reading",
+          "prompt": "What can be inferred from the final sentence?",
+          "options": [
+            "People remember everything equally well after sleep.",
+            "Expecting a test may influence which memories the sleeping brain strengthens.",
+            "Being told about a test makes people sleep longer.",
+            "The hippocampus stops working during deep sleep."
+          ],
+          "answer": "B",
+          "explanation": "The benefit was greatest when participants knew they would be tested, which 'suggests the brain prioritises information it expects to need'. A contradicts this, C is never mentioned, and D contradicts the 'replay' described earlier."
+        },
+        {
+          "id": "p2q2",
+          "case": "p2",
+          "topic": "Reading",
+          "prompt": "What is the writer's main purpose in the passage?",
+          "options": [
+            "To argue that people need more than eight hours of sleep",
+            "To explain how current research shows sleep supports memory",
+            "To criticise early researchers for their mistakes",
+            "To describe how to prepare for a vocabulary test"
+          ],
+          "answer": "B",
+          "explanation": "The passage contrasts an old assumption with current evidence and explains the mechanism and experiments. It is **explanatory**, not persuasive (A) or critical (C)."
+        },
+        {
+          "id": "g1",
+          "topic": "Grammar",
+          "prompt": "Choose the correct option.\n\nThe number of applicants who passed the test ___ higher this year than last year.",
+          "options": [
+            "were",
+            "was",
+            "have been",
+            "are"
+          ],
+          "answer": "B",
+          "explanation": "**The number of** + plural noun takes a **singular** verb because the subject is 'the number'. Compare: *A number of applicants **were** late* (meaning 'several', plural)."
+        },
+        {
+          "id": "g2",
+          "topic": "Grammar",
+          "prompt": "Choose the correct option.\n\nIf the council ___ the proposal earlier, construction would already be finished.",
+          "options": [
+            "approved",
+            "had approved",
+            "would approve",
+            "has approved"
+          ],
+          "answer": "B",
+          "explanation": "This is a **mixed conditional**: a past condition (*had approved*) with a present result (*would already be finished*). The *if*-clause needs the past perfect."
+        },
+        {
+          "id": "g3",
+          "topic": "Grammar",
+          "prompt": "Choose the correct option.\n\nNeither the manager nor the employees ___ informed about the change.",
+          "options": [
+            "was",
+            "were",
+            "has been",
+            "is"
+          ],
+          "answer": "B",
+          "explanation": "With **neither … nor** (and **either … or**), the verb agrees with the subject **nearest** to it. Here that is *the employees* (plural), so **were**. Compare: *Neither the employees nor the manager **was** informed.*"
+        },
+        {
+          "id": "g4",
+          "topic": "Grammar",
+          "prompt": "Choose the correct option.\n\nShe has lived in Melbourne ___ 2019.",
+          "options": [
+            "for",
+            "since",
+            "from",
+            "during"
+          ],
+          "answer": "B",
+          "explanation": "Use **since** with a point in time (2019, Monday, last year) and **for** with a period (five years, a month). The present perfect *has lived* pairs naturally with *since*."
+        },
+        {
+          "id": "v1",
+          "topic": "Collocations",
+          "prompt": "Choose the most natural collocation.\n\nThe government has ___ a number of measures to reduce emissions.",
+          "options": [
+            "made",
+            "done",
+            "implemented",
+            "performed"
+          ],
+          "answer": "C",
+          "explanation": "Measures, policies and changes are **implemented** (or *introduced*, *adopted*). *Make* and *do* are common collocation traps in PTE fill-in-the-blank items."
+        },
+        {
+          "id": "v2",
+          "topic": "Vocabulary",
+          "prompt": "Which word best completes the sentence?\n\nThe new safety protocol is designed to ___ the risk of infection in hospitals.",
+          "options": [
+            "mitigate",
+            "aggravate",
+            "deviate",
+            "alleviate from"
+          ],
+          "answer": "A",
+          "explanation": "To **mitigate** a risk is to make it less severe. *Aggravate* means to make worse, *deviate* means to depart from a norm, and *alleviate* is transitive (no *from*) and is used with pain or suffering more than risk."
+        },
+        {
+          "id": "v3",
+          "topic": "Vocabulary",
+          "type": "short",
+          "prompt": "Type the correct form of the word in brackets.\n\nThe committee finally reached a ___ (decide) after hours of debate.",
+          "answer": "decision",
+          "accept": [
+            "decision"
+          ],
+          "explanation": "After the article *a*, we need a **noun**: *decide* → **decision**. Word-form questions test whether you can spot the part of speech the gap needs."
+        },
+        {
+          "id": "s1",
+          "topic": "Spelling",
+          "prompt": "Which word is spelled correctly?",
+          "options": [
+            "accomodation",
+            "acommodation",
+            "accommodation",
+            "accommadation"
+          ],
+          "answer": "C",
+          "explanation": "**Accommodation** has double *c* and double *m*. In PTE, spelling errors in writing and dictation tasks cost marks, so it helps to learn common traps: *necessary, occurrence, environment, government, separate*."
+        },
+        {
+          "id": "s2",
+          "topic": "Spelling",
+          "type": "short",
+          "prompt": "Type the correctly spelled word.\n\nThe results were not ___ (statistically important) at the 5% level.",
+          "accept": [
+            "significant"
+          ],
+          "explanation": "**Significant**: *sig-ni-fi-cant*. Common misspellings are *significent* and *signifcant*."
+        },
+        {
+          "id": "e1",
+          "topic": "Error spotting",
+          "prompt": "Which part of the sentence contains an error?\n\n(A) Each of the students / (B) have submitted / (C) their assignment / (D) before the deadline.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": "B",
+          "explanation": "**Each** is singular, so the verb should be **has submitted**. Using *their* with a singular antecedent (C) is accepted in modern English."
+        }
+      ]
+    }
+  ]
+}
