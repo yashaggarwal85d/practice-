@@ -106,7 +106,7 @@ export function ring(pct, { size = 180, stroke = 12, color = 'var(--moss)', big 
   const id = 'g' + Math.random().toString(36).slice(2, 8);
   return `<div class="ring" style="width:${size}px;height:${size}px">
     <svg width="${size}" height="${size}">
-      <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc2c7"/><stop offset="1" stop-color="${color}"/></linearGradient></defs>
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6cc4d6"/><stop offset="1" stop-color="${color}"/></linearGradient></defs>
       <circle class="track" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="${stroke}"/>
       <circle class="bar" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="${stroke}"
         stroke-dasharray="${c}" stroke-dashoffset="${c}" data-target="${c * (1 - Math.max(0, Math.min(1, pct)))}"/>
@@ -161,14 +161,14 @@ export function lineChart(points, { h = 150 } = {}) {
   const grid = [0, 50, 100].map((v) => `<line class="grid-line" x1="${pad}" x2="${w - pad}" y1="${ys(v)}" y2="${ys(v)}"/><text class="axis" x="0" y="${ys(v) + 3}">${v}</text>`).join('');
   const dots = pts.map((p, i) => `<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="3.5" style="animation-delay:${0.3 + (i / n) * 1.4}s"/>`).join('');
   return `<svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="--len:${Math.ceil(len)}">
-    <defs><linearGradient id="gradArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc79a" stop-opacity=".28"/><stop offset="1" stop-color="#8fc79a" stop-opacity="0"/></linearGradient></defs>
+    <defs><linearGradient id="gradArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74d3bd" stop-opacity=".28"/><stop offset="1" stop-color="#74d3bd" stop-opacity="0"/></linearGradient></defs>
     ${grid}<path class="area" d="${area}"/><path class="line" d="${d}" vector-effect="non-scaling-stroke"/>${dots}</svg>`;
 }
 
 // ---------- Effects ----------
 export function confetti(n = 70) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const colors = ['#8fc79a', '#7cc2c7', '#e8d3a8', '#b9a7e0', '#e5b766'];
+  const colors = ['#74d3bd', '#6cc4d6', '#ecc982', '#b9a7e0', '#f2b85c'];
   const wrap = document.createElement('div');
   wrap.className = 'confetti';
   for (let i = 0; i < n; i++) {

@@ -32,7 +32,7 @@ export function normalizeDomain(raw) {
   d.id = String(d.id);
   d.name = d.name || d.title || d.id;
   d.icon = d.icon || '🌿';
-  d.color = d.color || '#8fc79a';
+  d.color = d.color || '#74d3bd';
   d.tests = (d.tests || []).map((t) => normalizeTest(t, d));
   d.qIndex = {};
   d.tests.forEach((t) => t.questions.forEach((q) => (d.qIndex[qkey(t.id, q.id)] = { q, t })));
@@ -97,7 +97,7 @@ export function rawDomain(id) {
 
 /** Merge an uploaded JSON into an existing domain (or create one). Returns the merged raw domain + a change summary. */
 export function mergeIntoDomain(existing, incoming, meta = {}) {
-  const base = existing ? JSON.parse(JSON.stringify(existing)) : { id: meta.id, name: meta.name, icon: meta.icon || '🌱', color: meta.color || '#8fc79a', description: meta.description || '', tests: [] };
+  const base = existing ? JSON.parse(JSON.stringify(existing)) : { id: meta.id, name: meta.name, icon: meta.icon || '🌱', color: meta.color || '#74d3bd', description: meta.description || '', tests: [] };
   const summary = { newTests: 0, updatedTests: 0, newQuestions: 0, updatedQuestions: 0 };
   const tests = incoming.tests ? incoming.tests : [incoming];
   if (incoming.tests) {

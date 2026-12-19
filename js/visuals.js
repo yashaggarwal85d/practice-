@@ -4,7 +4,7 @@
 
 import { esc } from './markdown.js';
 
-const PALETTE = ['#8fc79a', '#7cc2c7', '#e8d3a8', '#b9a7e0', '#e0907a', '#e5b766', '#b7d3b0'];
+const PALETTE = ['#74d3bd', '#6cc4d6', '#ecc982', '#b9a7e0', '#e0907a', '#f2b85c', '#b4e8dc'];
 const fmt = (n) => (Math.abs(n) >= 1000 ? n.toLocaleString('en-GB') : String(n));
 
 export function visualHTML(v, { alt = true } = {}) {
@@ -129,7 +129,7 @@ function pie(c, unit = '%') {
     const da = (sl.value / total) * Math.PI * 2;
     const x1 = cx + R * Math.cos(a), y1 = cy + R * Math.sin(a);
     const x2 = cx + R * Math.cos(a + da), y2 = cy + R * Math.sin(a + da);
-    s += `<path d="M${cx},${cy} L${x1},${y1} A${R},${R} 0 ${da > Math.PI ? 1 : 0} 1 ${x2},${y2} Z" fill="${PALETTE[i % PALETTE.length]}" stroke="#0b1411" stroke-width="1.5"><title>${esc(sl.label)}: ${sl.value}${esc(unit)}</title></path>`;
+    s += `<path d="M${cx},${cy} L${x1},${y1} A${R},${R} 0 ${da > Math.PI ? 1 : 0} 1 ${x2},${y2} Z" fill="${PALETTE[i % PALETTE.length]}" stroke="#04100e" stroke-width="1.5"><title>${esc(sl.label)}: ${sl.value}${esc(unit)}</title></path>`;
     a += da;
   });
   return `<div class="v-pie">${c.title ? `<div class="v-sub">${esc(c.title)}</div>` : ''}<svg class="v-svg" viewBox="0 0 160 160" style="max-width:180px">${s}</svg>
