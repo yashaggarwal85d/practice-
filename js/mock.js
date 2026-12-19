@@ -221,6 +221,7 @@ export function viewMockDomain(el, d) {
       <div class="stat"><div class="v">${list.length}</div><div class="l">attempts · ${Object.keys(byMock).length}/${(d.mocks || []).length} mocks</div></div>
       <div class="stat"><div class="v">${fmtDur(time).split(' ')[0]}</div><div class="l">time practised</div></div>
     </div>
+    ${H.activityCard(d.id)}
 
     <div class="section-head"><h2 class="h3">Mock tests</h2><span class="small faint">${plural((d.mocks || []).length, 'test')}</span></div>
     <div class="list stagger">

@@ -609,3 +609,4 @@ textarea.essay.notes { min-height: 90px; }
 .flag-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-2); background: transparent; color: var(--text-3); display: grid; place-items: center; }
 .flag-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
 .flag-btn.on { color: var(--lilac); border-color: rgba(185, 167, 224, 0.5); background: rgba(185, 167, 224, 0.12); }
+.sync-dot.error { background: var(--clay); box-shadow: 0 0 0 4px rgba(224, 144, 122, 0.15); }

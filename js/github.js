@@ -113,5 +113,18 @@ export async function listDir(path, cfg = ghConfig()) {
 
 export async function verify(cfg = ghConfig()) {
   const repo = await api(`/repos/${cfg.owner}/${cfg.repo}`, { cfg });
-  return { name: repo.full_name, canWrite: !!repo.permissions?.push, defaultBranch: repo.default_branch };
+  // repo.permissions describes the account, not what a fine-grained token may
+  // do, so prove write access for real: creating a loose blob needs
+  // Contents: write but makes no commit and does not trigger a Pages deploy.
+  let canWrite = false;
+  try {
+    await api(`/repos/${cfg.owner}/${cfg.repo}/git/blobs`, { method: 'POST', body: { content: 'grove write check', encoding: 'utf-8' }, cfg });
+    canWrite = true;
+  } catch (e) {
+    if (e.status !== 403 && e.status !== 404) throw e;
+  }
+  // The branch must exist or every history write will 404/422.
+  try { await api(`/repos/${cfg.owner}/${cfg.repo}/branches/${encodeURIComponent(cfg.branch)}`, { cfg }); }
+  catch (e) { if (e.status === 404) { const err = new Error(`Branch "${cfg.branch}" not found`); err.detail = err.message; throw err; } throw e; }
+  return { name: repo.full_name, canWrite, defaultBranch: repo.default_branch };
 }
