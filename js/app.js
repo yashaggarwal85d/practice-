@@ -952,7 +952,7 @@ function viewNotFound(el) {
 
 // ======================================================================== Boot
 async function boot() {
-  initMock({ go, onCleanup, notFound: viewNotFound });
+  initMock({ go, onCleanup, notFound: viewNotFound, attemptRow });
   startScene();
   app.innerHTML = '<div class="center"><div class="spin"></div></div>';
   await store.loadDomains();

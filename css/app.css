@@ -602,3 +602,10 @@ textarea.essay.notes { min-height: 90px; }
 .m-slot-t { fill: #1d2a24; font-weight: 800; font-family: var(--font); }
 .v-alt { margin-top: 8px; }
 .v-alt summary { cursor: pointer; font-size: 12.5px; color: var(--text-3); }
+
+/* APC mocks */
+.vignette .md { font-size: 16px; line-height: 1.65; color: var(--text); }
+.apc-q .option { padding: 12px 14px; min-height: 0; font-size: 15.5px; }
+.flag-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-2); background: transparent; color: var(--text-3); display: grid; place-items: center; }
+.flag-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+.flag-btn.on { color: var(--lilac); border-color: rgba(185, 167, 224, 0.5); background: rgba(185, 167, 224, 0.12); }

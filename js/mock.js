@@ -12,21 +12,22 @@ import { $, $$, html, icon, backBtn, toast, sheet, confirmSheet, ring, animateIn
 import { visualHTML } from './visuals.js';
 import * as store from './store.js';
 import * as gh from './github.js';
+import { initApc, apcDomainCard, apcAttemptRow, viewApcDomain, viewApcIntro, runApc, viewApcResult } from './apc.js';
 
 let H = null; // { go, onCleanup, notFound }
-export function initMock(helpers) { H = helpers; }
+export function initMock(helpers) { H = helpers; initApc(helpers, { mockSession }); }
 
 // ======================================================================== Data
 const cache = new Map();
 export async function loadMock(domain, mockId) {
   const meta = (domain.mocks || []).find((m) => m.id === mockId);
   if (!meta) return null;
-  if (cache.has(mockId)) return cache.get(mockId);
+  if (cache.has(meta.file)) return cache.get(meta.file);
   const res = await fetch(meta.file, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`Could not load ${meta.file} (${res.status})`);
   const data = await res.json();
   data._meta = meta;
-  cache.set(mockId, data);
+  cache.set(meta.file, data);
   return data;
 }
 const sectionOf = (m, name) => m.sections.find((s) => s.section === name);
@@ -139,7 +140,8 @@ function startMock(d, m, plan) {
 export function resumeCard() {
   const s = mockSession.get();
   if (!s) return '';
-  const name = SECTIONS[s.plan[s.idx]]?.name || '';
+  const k = s.plan[s.idx] || '';
+  const name = SECTIONS[k]?.name || (k ? `Paper ${k.slice(1)}` : '');
   return html`<a class="card link mb-2" href="#/mock" style="border-color:rgba(185,167,224,.35)">
     <div class="row between"><div><div class="eyebrow" style="color:var(--lilac)">${s.paused ? 'Paused' : 'In progress'}</div><div class="h3 mt-1">${esc(s.title)}</div>
     <div class="small muted">${name} · section ${s.idx + 1} of ${s.plan.length}</div></div>${icon.chev}</div></a>`;
@@ -147,6 +149,7 @@ export function resumeCard() {
 
 // ======================================================================== Domain view
 export function mockDomainCard(d) {
+  if (d.engine === 'apc') return apcDomainCard(d);
   const list = store.liveAttempts(d.id).filter((a) => a.mode === 'mock');
   const bands = list.map(headline).filter((x) => x != null);
   const best = bands.length ? Math.max(...bands) : null;
@@ -177,6 +180,7 @@ function bandChart(points, { h = 150 } = {}) {
 }
 
 export function mockAttemptRow(a) {
+  if (a.engine === 'apc') return apcAttemptRow(a);
   const d = store.state.byId[a.domainId];
   const b = headline(a);
   const parts = ORDER.filter((k) => a.sections?.includes(k)).map((k) => `${SECTIONS[k].short} ${bandTxt(a.bands?.[k])}`).join(' · ');
@@ -188,6 +192,7 @@ export function mockAttemptRow(a) {
 }
 
 export function viewMockDomain(el, d) {
+  if (d.engine === 'apc') return viewApcDomain(el, d);
   const list = store.liveAttempts(d.id).filter((a) => a.mode === 'mock');
   const byMock = {};
   list.forEach((a) => (byMock[a.testId] ||= []).push(a));
@@ -250,6 +255,7 @@ export async function viewMockIntro(el, did, mid) {
   el.innerHTML = '<div class="center"><div class="spin"></div></div>';
   const m = await loadMock(d, mid);
   if (!m) return H.notFound(el);
+  if (d.engine === 'apc') return viewApcIntro(el, d, m);
   const past = store.liveAttempts(did).filter((a) => a.testId === mid);
   const L = sectionOf(m, 'listening'), R = sectionOf(m, 'reading');
   const plan = new Set(ORDER.filter((k) => sectionOf(m, k)));
@@ -618,6 +624,7 @@ export async function viewMockRun(el) {
   const onVisWake = () => { if (!document.hidden) lockWake(); };
   document.addEventListener('visibilitychange', onVisWake);
   H.onCleanup(() => { document.removeEventListener('visibilitychange', onVisWake); try { wake?.release(); } catch {} });
+  if (s.engine === 'apc') return runApc(el, d, m, s);
 
   const secName = () => s.plan[s.idx];
   const secData = () => sectionOf(m, secName());
@@ -1158,6 +1165,7 @@ export async function viewMockResult(el, id) {
   el.innerHTML = '<div class="center"><div class="spin"></div></div>';
   const m = await loadMock(d, a.testId);
   if (!m) return H.notFound(el);
+  if (a.engine === 'apc') return viewApcResult(el, d, m, a);
   computeBands(a);
   const res = {};
   a.questions.forEach((q) => (res[q.qid] = { user: q.r, st: q.st }));

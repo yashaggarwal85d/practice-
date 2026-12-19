@@ -173,7 +173,11 @@ sections in order, reads the Listening script aloud with the device's voices, ma
 Reading with the file's band tables, and lets you band Writing and Speaking against the model
 answers. Attempts are saved to `data/history/ielts-academic.json` with `mode: "mock"`.
 
-Mock-style multiple-choice questions also work in ordinary domains (for example APC mocks):
+APC mocks use `"engine": "apc"` on the `apc-written` domain, with files in `data/mocks/apc-written/`
+(`papers[].cases[].questions[]`, keyed `options`, `correct_option`). `openQuestions` maps a
+question id to a note shown in the answer key while that answer is still under review.
+
+Mock-style multiple-choice questions also work in ordinary domains:
 `question_id`, `options: [{ key, text, is_correct, explanation }]`, `correct_option`,
 `short_explanation` / `expert_explanation`, and cases that hold their own `questions`
 are all understood.
