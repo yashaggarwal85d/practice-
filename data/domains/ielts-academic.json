@@ -1,0 +1,68 @@
+{
+  "id": "ielts-academic",
+  "name": "IELTS Academic",
+  "icon": "🎧",
+  "color": "#b9a7e0",
+  "order": 3,
+  "kind": "mock",
+  "engine": "ielts",
+  "description": "Full computer-delivered IELTS Academic mocks: **Listening** (about 30 min, heard once, read aloud by your device's voices), **Reading** (60 min), **Writing** (60 min) and **Speaking** (11–14 min). Listening and Reading are marked automatically and converted to bands; you band Writing and Speaking yourself against the model answers. These are original practice papers, not official IELTS material.",
+  "mocks": [
+    {
+      "id": "ielts-academic-mock-01",
+      "number": 1,
+      "title": "Mock 1",
+      "file": "data/mocks/ielts-academic/ielts-academic-mock-01.json",
+      "topics": [
+        "Land from the water",
+        "Living among us",
+        "Steering without shoving"
+      ]
+    },
+    {
+      "id": "ielts-academic-mock-02",
+      "number": 2,
+      "title": "Mock 2",
+      "file": "data/mocks/ielts-academic/ielts-academic-mock-02.json",
+      "topics": [
+        "Lead without lead: the long life of the pencil",
+        "Rebuilding the reef",
+        "The words we think with"
+      ]
+    },
+    {
+      "id": "ielts-academic-mock-03",
+      "number": 3,
+      "title": "Mock 3",
+      "file": "data/mocks/ielts-academic/ielts-academic-mock-03.json",
+      "topics": [
+        "The long road of paper",
+        "The hidden partners beneath our crops",
+        "Beyond the bottom line"
+      ]
+    },
+    {
+      "id": "ielts-academic-mock-04",
+      "number": 4,
+      "title": "Mock 4",
+      "file": "data/mocks/ielts-academic/ielts-academic-mock-04.json",
+      "topics": [
+        "Towers in the sea",
+        "The making of an expert",
+        "Counting before writing"
+      ]
+    },
+    {
+      "id": "ielts-academic-mock-05",
+      "number": 5,
+      "title": "Mock 5",
+      "file": "data/mocks/ielts-academic/ielts-academic-mock-05.json",
+      "topics": [
+        "From hunters to keepers: a short history of beekeeping",
+        "Concrete that mends itself",
+        "Trusting the witness"
+      ]
+    }
+  ],
+  "tests": []
+}

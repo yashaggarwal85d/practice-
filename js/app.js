@@ -7,6 +7,7 @@ import { renderInput, renderReview, verdictBlock, caseBlock, metaPills, grade, i
 import * as store from './store.js';
 import * as gh from './github.js';
 import { startScene } from './scene.js';
+import { initMock, viewMockDomain, viewMockIntro, viewMockRun, viewMockResult, mockSession, resumeCard, mockDomainCard, mockAttemptRow } from './mock.js';
 
 const app = $('#app');
 let cleanup = [];
@@ -22,6 +23,9 @@ const routes = [
   [/^\/d\/([^/]+)\/history$/, viewHistory],
   [/^\/settings$/, viewSettings],
   [/^\/import$/, viewImport],
+  [/^\/m\/([^/]+)\/([^/]+)$/, (el, d, m) => viewMockIntro(el, d, m)],
+  [/^\/mock$/, (el) => viewMockRun(el)],
+  [/^\/mr\/([^/]+)$/, (el, id) => viewMockResult(el, id)],
 ];
 
 function currentPath() { return location.hash.replace(/^#/, '') || '/'; }
@@ -36,10 +40,13 @@ async function render({ keepScroll = false } = {}) {
   const s = store.session.get();
   // An unfinished timed test always takes priority (e.g. after iOS reloads the tab).
   if (s && path !== '/run' && s.mode === 'test' && !s._paused) { location.replace('#/run'); return; }
+  const ms = mockSession.get();
+  if (ms && !ms.paused && path !== '/mock' && !s) { location.replace('#/mock'); return; }
 
   let match = null, view = viewNotFound;
   for (const [re, fn] of routes) { const m = path.match(re); if (m) { match = m; view = fn; break; } }
-  document.body.classList.toggle('immersive', view === viewRun);
+  document.body.classList.toggle('immersive', view === viewRun || path === '/mock');
+  if (path !== '/mock') document.body.classList.remove('mock-wide');
 
   const el = document.createElement('div');
   el.className = 'view';
@@ -78,6 +85,7 @@ function viewHome(el) {
     ${s ? html`<a class="card link mb-2" href="#/run" style="border-color:rgba(232,211,168,.3)">
       <div class="row between"><div><div class="eyebrow" style="color:var(--sand)">In progress</div><div class="h3 mt-1">${esc(s.title)}</div>
       <div class="small muted">${Object.keys(s.responses).length} of ${s.items.length} answered</div></div>${icon.chev}</div></a>` : ''}
+    ${resumeCard()}
 
     <div class="section-head mt-3"><h2 class="h3">Your domains</h2><a href="#/import" class="small">+ Add questions</a></div>
     <div class="grid domains stagger">
@@ -86,6 +94,7 @@ function viewHome(el) {
 }
 
 function domainCard(d) {
+  if (d.kind === 'mock') return mockDomainCard(d);
   const st = store.domainStats(d.id);
   return html`<a class="card link domain-card" href="#/d/${encodeURIComponent(d.id)}" style="--accent:${esc(d.color)}">
     <div class="row">
@@ -102,6 +111,7 @@ function domainCard(d) {
 function viewDomain(el, id) {
   const d = store.state.byId[id];
   if (!d) return viewNotFound(el);
+  if (d.kind === 'mock') return viewMockDomain(el, d);
   const st = store.domainStats(id);
   const hist = store.liveAttempts(id).slice(0, 5);
   const bestByTest = {};
@@ -182,6 +192,7 @@ function activityCard(domainId) {
 }
 
 function attemptRow(a) {
+  if (a.mode === 'mock') return mockAttemptRow(a);
   const d = store.state.byId[a.domainId];
   const pend = a.counts?.pending;
   return html`<a class="list-item" href="#/result/${a.id}">
@@ -622,6 +633,7 @@ const celebrated = new Set();
 function viewResult(el, id) {
   const a = store.attempt(id);
   if (!a) return viewNotFound(el);
+  if (a.mode === 'mock') { location.replace(`#/mr/${a.id}`); return; }
   const d = store.state.byId[a.domainId];
   if (d) store.regrade(a);
   const pct = a.percent;
@@ -940,6 +952,7 @@ function viewNotFound(el) {
 
 // ======================================================================== Boot
 async function boot() {
+  initMock({ go, onCleanup, notFound: viewNotFound });
   startScene();
   app.innerHTML = '<div class="center"><div class="spin"></div></div>';
   await store.loadDomains();
