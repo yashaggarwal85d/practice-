@@ -154,3 +154,30 @@ Sessions are committed to `data/history/<domain-id>.json`:
 ```
 
 `r` is your response (option index, list of indices, or text), `st` the status, `t` seconds spent.
+
+## Mock exam domains (IELTS Academic)
+
+A domain with `"kind": "mock"` lists full-length mock files instead of `tests`:
+
+```json
+{ "id": "ielts-academic", "kind": "mock", "engine": "ielts",
+  "mocks": [ { "id": "ielts-academic-mock-01", "number": 1, "title": "Mock 1",
+               "file": "data/mocks/ielts-academic/ielts-academic-mock-01.json", "topics": ["…"] } ],
+  "tests": [] }
+```
+
+Each mock file uses the IELTS mock JSON format (sections `listening`, `reading`, `writing`,
+`speaking`; question groups with `template` / `table` / `options` / `visual`). To add a mock,
+drop the file in `data/mocks/ielts-academic/` and add an entry to `mocks`. The app runs the
+sections in order, reads the Listening script aloud with the device's voices, marks Listening and
+Reading with the file's band tables, and lets you band Writing and Speaking against the model
+answers. Attempts are saved to `data/history/ielts-academic.json` with `mode: "mock"`.
+
+APC mocks use `"engine": "apc"` on the `apc-written` domain, with files in `data/mocks/apc-written/`
+(`papers[].cases[].questions[]`, keyed `options`, `correct_option`). `openQuestions` maps a
+question id to a note shown in the answer key while that answer is still under review.
+
+Mock-style multiple-choice questions also work in ordinary domains:
+`question_id`, `options: [{ key, text, is_correct, explanation }]`, `correct_option`,
+`short_explanation` / `expert_explanation`, and cases that hold their own `questions`
+are all understood.

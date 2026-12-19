@@ -20,6 +20,8 @@ function toIndex(a, options) {
   if (typeof a === 'number') return a;
   if (typeof a === 'string') {
     const s = a.trim();
+    const k = options.findIndex((o) => o.key != null && String(o.key).toUpperCase() === s.toUpperCase());
+    if (k >= 0) return k;
     if (/^[A-Z]$/i.test(s)) return LETTERS.indexOf(s.toUpperCase());
     if (/^\d+$/.test(s)) return +s;
     const i = options.findIndex((o) => o.text.trim().toLowerCase() === s.toLowerCase());
@@ -30,11 +32,18 @@ function toIndex(a, options) {
 
 export function normalizeQuestion(raw, idx = 0) {
   const q = { ...raw };
-  q.id = String(q.id ?? `q${idx + 1}`);
-  q.prompt = q.prompt ?? q.question ?? q.text ?? '';
+  q.id = String(q.id ?? q.question_id ?? `q${idx + 1}`);
+  q.prompt = q.prompt ?? q.question ?? q.stem ?? q.question_text ?? q.text ?? '';
   q.marks = Number(q.marks ?? q.points ?? 1) || 1;
-  q.explanation = q.explanation ?? q.solution ?? '';
-  q.topic = q.topic ?? q.category ?? 'General';
+  // Mock-exam style questions (APC / IELTS JSON): short + expert explanation, trap, key point.
+  const extra = [q.short_explanation, q.expert_explanation, q.trap && `**Trap:** ${q.trap}`, q.key_learning_point && `**Take away:** ${q.key_learning_point}`].filter(Boolean).join('\n\n');
+  q.explanation = q.explanation ?? q.solution ?? extra ?? '';
+  q.topic = q.topic ?? q.category ?? q.domain ?? (Array.isArray(q.topic_tags) ? q.topic_tags[0] : null) ?? 'General';
+  if (q.answer == null && q.correct_option != null) q.answer = q.correct_option;
+  if (q.answer == null && Array.isArray(q.options) && q.options.some((o) => o && o.is_correct)) {
+    const c = q.options.map((o, i) => (o.is_correct ? i : -1)).filter((i) => i >= 0);
+    q.answer = c.length > 1 ? c : c[0];
+  }
   let type = (q.type || '').toLowerCase();
   if (type === 'tf' || type === 'boolean') type = 'truefalse';
   if (type === 'design' || type === 'system-design' || type === 'long' || type === 'text') type = 'essay';
@@ -49,7 +58,7 @@ export function normalizeQuestion(raw, idx = 0) {
     q.wasTF = true;
   }
   if (Array.isArray(q.options)) {
-    q.options = q.options.map((o) => (typeof o === 'string' ? { text: o } : { text: o.text ?? o.label ?? '', why: o.why ?? o.explanation }));
+    q.options = q.options.map((o) => (typeof o === 'string' ? { text: o } : { text: o.text ?? o.label ?? '', why: o.why ?? o.explanation, key: o.key }));
   }
   if (!type) type = q.options ? (Array.isArray(q.answer) ? 'multi' : 'mcq') : q.reference || q.starter ? 'code' : q.accept || q.answer != null ? 'short' : 'essay';
   if (type === 'mcq' && Array.isArray(q.answer) && q.answer.length > 1) type = 'multi';
@@ -70,8 +79,14 @@ export function normalizeQuestion(raw, idx = 0) {
 
 export function normalizeTest(raw, domain) {
   const t = { ...raw };
-  t.id = String(t.id);
+  t.id = String(t.id ?? t.mock_id ?? t.test_id);
   t.title = t.title || t.name || t.id;
+  if (t.durationMinutes == null && t.time_limit_minutes != null) t.durationMinutes = t.time_limit_minutes;
+  // Cases that carry their own questions (mock-exam JSON): flatten them.
+  if (Array.isArray(t.cases)) {
+    t.cases = t.cases.map((c, i) => ({ ...c, id: String(c.id ?? c.case_id ?? `case-${i + 1}`), title: c.title ?? c.case_title ?? `Case ${i + 1}`, text: c.text ?? c.stem ?? c.scenario ?? c.vignette ?? c.case_text ?? '' }));
+    if (!(t.questions || []).length) t.questions = t.cases.flatMap((c) => (c.questions || []).map((q) => ({ ...q, case: c.id })));
+  }
   t.durationMinutes = Number(t.durationMinutes ?? t.duration ?? domain?.defaults?.durationMinutes ?? 0) || 0;
   t.negativeMarking = Number(t.negativeMarking ?? domain?.defaults?.negativeMarking ?? 0) || 0;
   t.passPercent = t.passPercent ?? domain?.defaults?.passPercent ?? null;
