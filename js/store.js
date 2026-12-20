@@ -18,6 +18,8 @@ export const state = {
   domains: [],        // normalised domains
   byId: {},
   syncing: false,
+  syncAgain: false,   // a sync was requested while one was running
+  syncError: null,    // message from the last failed sync, cleared on success
   listeners: new Set(),
 };
 export function onChange(fn) { state.listeners.add(fn); return () => state.listeners.delete(fn); }
@@ -211,12 +213,12 @@ export const session = {
 let syncTimer = null;
 export function scheduleSync(ms = 400) {
   clearTimeout(syncTimer);
-  syncTimer = setTimeout(() => sync().catch(() => {}), ms);
+  syncTimer = setTimeout(() => sync().catch((e) => console.warn('sync', e)), ms);
 }
 
 export function syncInfo() {
   const pending = read(LS.attempts, []).filter((a) => !a.synced).length;
-  return { enabled: gh.hasToken(), pending, syncing: state.syncing, at: read(LS.syncedAt, null) };
+  return { enabled: gh.hasToken(), pending, syncing: state.syncing, error: state.syncError, at: read(LS.syncedAt, null) };
 }
 
 function mergeRemote(remoteList) {
@@ -233,7 +235,9 @@ function mergeRemote(remoteList) {
 const strip = (a) => { const { synced, ...rest } = a; return rest; };
 
 export async function sync({ pull = true } = {}) {
-  if (state.syncing) return;
+  // Don't drop a request made mid-sync (e.g. a test finished while the boot
+  // pull was running): run once more when the current pass ends.
+  if (state.syncing) { state.syncAgain = true; return; }
   const domainIds = new Set([...state.domains.map((d) => d.id), ...read(LS.attempts, []).map((a) => a.domainId)]);
   if (!gh.hasToken()) {
     // Read-only: pick up history committed from other devices via the static site.
@@ -272,8 +276,16 @@ export async function sync({ pull = true } = {}) {
       if (merged) mergeRemote(merged.attempts);
     }
     write(LS.syncedAt, Date.now());
+    state.syncError = null;
+  } catch (e) {
+    state.syncError = e.status === 401 ? 'Token rejected (expired or revoked)'
+      : e.status === 403 || e.status === 404 ? 'Token cannot write to this repository'
+      : (e.detail || e.message || 'Sync failed');
+    throw e;
   } finally {
-    state.syncing = false; emit('sync');
+    state.syncing = false;
+    emit('synced');
+    if (state.syncAgain) { state.syncAgain = false; scheduleSync(0); }
   }
 }
 

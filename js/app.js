@@ -77,7 +77,7 @@ function viewHome(el) {
         <h1 class="display mt-1">Grow a little<br>every day.</h1>
       </div>
       <div class="row" style="gap:8px">
-        <span class="pill" title="Sync status"><span class="sync-dot ${sync.enabled ? (sync.pending ? 'pending' : 'on') : ''}"></span>${sync.enabled ? (sync.pending ? 'Syncing' : 'Synced') : 'Local'}</span>
+        <a href="#/settings" class="pill" title="${esc(sync.error || 'Sync status')}"><span class="sync-dot ${sync.enabled ? (sync.error ? 'error' : sync.pending ? 'pending' : 'on') : ''}"></span>${sync.enabled ? (sync.error ? 'Sync error' : sync.pending ? 'Syncing' : 'Synced') : 'Local'}</a>
         <a href="#/settings" class="icon-btn" aria-label="Settings">${icon.gear}</a>
       </div>
     </div>
@@ -789,7 +789,7 @@ function viewSettings(el) {
     ${backBtn('#/', 'Grove')}
     <div class="header"><div><div class="eyebrow">Make it yours</div><h1 class="display mt-1">Settings</h1></div></div>
 
-    <div class="section-head mt-0"><h2 class="h3">GitHub sync</h2><span class="pill"><span class="sync-dot ${info.enabled ? (info.pending ? 'pending' : 'on') : ''}"></span>${info.enabled ? (info.pending ? `${info.pending} pending` : 'On') : 'Off'}</span></div>
+    <div class="section-head mt-0"><h2 class="h3">GitHub sync</h2><span class="pill"><span class="sync-dot ${info.enabled ? (info.error ? 'error' : info.pending ? 'pending' : 'on') : ''}"></span>${info.enabled ? (info.error ? 'Error' : info.pending ? `${info.pending} pending` : 'On') : 'Off'}</span></div>
     <div class="card">
       <p class="small muted" style="margin-top:0">Your sessions are saved on this device and, with a token, committed to <span class="mono">data/history/</span> in your repo so every device shares the same history.
       Use a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a> limited to this one repository with <b>Contents: Read and write</b>. It is stored only in this browser.</p>
@@ -803,6 +803,7 @@ function viewSettings(el) {
         <button class="btn ghost" data-act="save">Save & test</button>
         <button class="btn primary" data-act="sync" ${cfg.token ? '' : 'disabled'}>${icon.sync}<span>Sync now</span></button>
       </div>
+      ${info.enabled && info.error ? `<div class="small mt-1" style="color:var(--clay)">Last sync failed: ${esc(info.error)}</div>` : ''}
       <div class="tiny faint mt-1" id="syncNote">${info.at ? `Last synced ${fmtWhen(info.at)}` : 'Not synced yet'}</div>
     </div>
 
@@ -831,7 +832,7 @@ function viewSettings(el) {
       b.disabled = true; b.innerHTML = '<div class="spin"></div>';
       try {
         const v = await gh.verify(next);
-        if (!v.canWrite) toast(`Connected to ${v.name}, but the token cannot write`, 'bad', 4000);
+        if (!v.canWrite) toast(`Connected to ${v.name}, but the token cannot write. Give it Contents: Read and write.`, 'bad', 5000);
         else { toast(`Connected to ${v.name}`); await store.sync(); await store.loadDomains(); }
       } catch (err) { toast(`Could not connect: ${err.detail || err.message}`, 'bad', 4500); }
       render();
@@ -952,7 +953,7 @@ function viewNotFound(el) {
 
 // ======================================================================== Boot
 async function boot() {
-  initMock({ go, onCleanup, notFound: viewNotFound, attemptRow });
+  initMock({ go, onCleanup, notFound: viewNotFound, attemptRow, activityCard });
   startScene();
   app.innerHTML = '<div class="center"><div class="spin"></div></div>';
   await store.loadDomains();
@@ -964,6 +965,7 @@ async function boot() {
   store.onChange((why) => {
     if (why === 'sync') return;
     const p = routePath();
+    if (why === 'synced' && p === '/settings') { clearTimeout(rerenderTimer); rerenderTimer = setTimeout(() => { if (!document.querySelector('.sheet') && !document.activeElement?.matches('input')) render({ keepScroll: true }); }, 300); return; }
     if (p === '/' || /^\/d\/[^/]+$/.test(p)) { clearTimeout(rerenderTimer); rerenderTimer = setTimeout(() => { if (!document.querySelector('.sheet')) render({ keepScroll: true }); }, 600); }
   });
   window.addEventListener('online', () => store.scheduleSync(0));

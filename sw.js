@@ -1,5 +1,5 @@
 // Network-first service worker: always fresh when online, still opens offline.
-const CACHE = 'grove-v4';
+const CACHE = 'grove-v5';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/ui.js', 'js/store.js', 'js/questions.js', 'js/markdown.js', 'js/github.js', 'js/config.js', 'js/scene.js', 'js/mock.js', 'js/visuals.js', 'js/apc.js', 'manifest.webmanifest', 'assets/icon.svg'];
 
 self.addEventListener('install', (e) => {

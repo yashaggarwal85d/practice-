@@ -7,7 +7,7 @@ No build step: plain HTML, CSS and JavaScript modules, hosted on GitHub Pages.
 
 ## What it does
 
-- **Domains** hold question banks (`data/domains/*.json`). Starting with *APC Written Assessment* and *Superior English Test*.
+- **Domains** hold question banks (`data/domains/*.json`). Currently *APC Written Assessment* and *IELTS Academic*.
 - **Exam mode**: countdown timer, question navigator, flags, swipe between questions, auto-submit when time runs out.
   An unfinished timed test survives a reload or iOS closing the tab.
 - **Practice mode**: check each answer as you go. *Quick 10*, *Review mistakes*, or a custom session by topic or unseen questions.

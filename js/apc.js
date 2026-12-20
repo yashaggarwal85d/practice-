@@ -103,6 +103,7 @@ export function viewApcDomain(el, d) {
       <div class="stat"><div class="v">${full.filter((a) => a.percent >= pass).length}<small>/${full.length}</small></div><div class="l">full mocks passed</div></div>
       <div class="stat"><div class="v">${fmtDur(time).split(' ')[0]}</div><div class="l">time practised</div></div>
     </div>
+    ${H.activityCard(d.id)}
 
     ${list.length >= 2 ? html`<div class="section-head"><h2 class="h3">Progress</h2><span class="small faint">score per attempt</span></div>
       <div class="card">${lineChart(list.slice().reverse().map((a) => a.percent).slice(-20))}</div>` : ''}
